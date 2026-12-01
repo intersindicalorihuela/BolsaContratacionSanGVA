@@ -218,7 +218,7 @@ check(typeof P.ultimaLlamada(gi, (g.filas.find(f => f[1] === ni) || [])[0]) === 
 // --- visual: logo del sindicato, compartido en WhatsApp y fecha en espanol ---
 check(html.indexOf('property="og:image"') !== -1 && html.indexOf('icon-512.png') !== -1, 'og:image con el logo del repositorio (previsualizacion WhatsApp)');
 check(html.indexOf('<img class="logo" src="icon-512.png"') !== -1, 'logo del sindicato en la cabecera');
-check(E('fechaActualizacion').textContent === '15 de noviembre de 2026', 'fecha de datos legible en la cabecera (' + E('fechaActualizacion').textContent + ')');
+check(E('fechaActualizacion').textContent === P.fechaTxt(DATA.fBolsa), 'fecha de datos legible en la cabecera (' + E('fechaActualizacion').textContent + ')');
 check(P.fechaTxt('2026-03-05') === '5 de marzo de 2026', 'fechaTxt en espanol');
 
 // --- puesto pincheable: ficha -> Resumen ---
