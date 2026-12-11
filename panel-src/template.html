@@ -51,6 +51,15 @@
   .tabs{display:flex;gap:.25rem}
   .tab{font-size:.85rem;font-weight:600;padding:.45rem .8rem;border-radius:8px;cursor:pointer;color:rgba(255,255,255,.9);background:transparent;border:1px solid transparent}
   .tab.on{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.35)}
+  .langbtns{display:inline-flex;gap:0;margin-left:.15rem}
+  .langbtn{font-family:'Inter',sans-serif;font-size:.72rem;font-weight:700;padding:.4rem .5rem;cursor:pointer;
+           color:rgba(255,255,255,.85);background:transparent;border:1px solid rgba(255,255,255,.4)}
+  .langbtn:first-child{border-radius:8px 0 0 8px}
+  .langbtn:last-child{border-radius:0 8px 8px 0;border-left:none}
+  .langbtn.on{background:#fff;color:var(--red);border-color:#fff}
+  .login-lang{display:flex;justify-content:flex-end;gap:0;margin:-1.6rem 0 .9rem}
+  .login-lang .langbtn{color:var(--ink-soft);border-color:var(--line);background:#fff}
+  .login-lang .langbtn.on{background:var(--red);color:#fff;border-color:var(--red)}
   #topbar select{font-size:.78rem;padding:.3rem .4rem;max-width:200px}
   #topbar .link-btn{background:none;border:none;color:#fff;font-family:'Inter',sans-serif;font-size:.78rem;text-decoration:underline;cursor:pointer;padding:0}
   header.hero{background:var(--card);border-bottom:1px solid var(--line)}
@@ -139,32 +148,36 @@
 
 <div id="shareOverlay">
   <div class="share-card">
-    <h2 style="margin:0;font-family:'Source Serif 4',serif;font-size:1.15rem">Compartir consulta</h2>
-    <p class="mini" style="margin:.3rem 0 .2rem">Imagen lista para enviar por WhatsApp o donde quieras, y el texto por si lo prefieres pegar.</p>
+    <h2 style="margin:0;font-family:'Source Serif 4',serif;font-size:1.15rem" data-i18n="compartir">Compartir consulta</h2>
+    <p class="mini" style="margin:.3rem 0 .2rem" data-i18n="compartir_desc">Imagen lista para enviar por WhatsApp o donde quieras, y el texto por si lo prefieres pegar.</p>
     <img id="shareImg" alt="Consulta de bolsa generada">
     <textarea id="shareTxt" rows="7" readonly></textarea>
     <div class="share-actions">
-      <button type="button" class="btn" id="shareCopy" style="padding:.5rem .9rem;font-size:.85rem">Copiar texto</button>
-      <a class="btn secondary" id="shareDl" download="consulta-bolsa-intersindical.png" style="padding:.5rem .9rem;font-size:.85rem;text-decoration:none">Descargar imagen</a>
-      <button type="button" class="btn secondary" id="shareClose" style="padding:.5rem .9rem;font-size:.85rem">Cerrar</button>
+      <button type="button" class="btn" id="shareCopy" style="padding:.5rem .9rem;font-size:.85rem" data-i18n="copiar_texto">Copiar texto</button>
+      <a class="btn secondary" id="shareDl" download="consulta-bolsa-intersindical.png" style="padding:.5rem .9rem;font-size:.85rem;text-decoration:none" data-i18n="descargar_img">Descargar imagen</a>
+      <button type="button" class="btn secondary" id="shareClose" style="padding:.5rem .9rem;font-size:.85rem" data-i18n="cerrar">Cerrar</button>
     </div>
   </div>
 </div>
 
 <div id="loginOverlay">
   <form class="login-card" id="loginForm">
-    <h1>INTERSINDICAL SALUT Orihuela · BOLSA Sanidad GVA</h1>
-    <div class="login-desc">Acceso exclusivo para personas afiliadas a Intersindical Salut. Si no tienes código de acceso, solicítalo a tu delegado/a sindical.</div>
+    <div class="login-lang" role="group" aria-label="Idioma">
+      <button type="button" class="langbtn" data-lang="es">ES</button>
+      <button type="button" class="langbtn" data-lang="va">VA</button>
+    </div>
+    <h1 data-i18n="marca">INTERSINDICAL SALUT Orihuela · BOLSA Sanidad GVA</h1>
+    <div class="login-desc" data-i18n="login_desc">Acceso exclusivo para personas afiliadas a Intersindical Salut. Si no tienes código de acceso, solicítalo a tu delegado/a sindical.</div>
     <div class="err" id="loginError"></div>
-    <div class="field"><label>Nombre</label><input type="text" id="loginNombre" autocomplete="off"></div>
-    <div class="field"><label>Código de acceso</label>
+    <div class="field"><label data-i18n="nombre">Nombre</label><input type="text" id="loginNombre" autocomplete="off"></div>
+    <div class="field"><label data-i18n="codigo">Código de acceso</label>
       <div class="pwdwrap">
         <input type="password" id="loginCodigo" autocomplete="off">
-        <button type="button" class="pwdeye" id="verCodigo" title="Mostrar/ocultar el código">Mostrar</button>
+        <button type="button" class="pwdeye" id="verCodigo" title="Mostrar/ocultar el código" data-i18n-title="ver_codigo_title" data-i18n="ver_mostrar">Mostrar</button>
       </div>
     </div>
-    <button class="btn" type="submit" style="width:100%">Entrar</button>
-    <div class="footnote">Combina tu situación en la bolsa de trabajo (actualización quincenal) con las contrataciones del último mes. Pide tu código a tu delegado/a sindical de Intersindical Salut.</div>
+    <button class="btn" type="submit" style="width:100%" data-i18n="entrar">Entrar</button>
+    <div class="footnote" data-i18n="login_foot">Combina tu situación en la bolsa de trabajo (actualización quincenal) con las contrataciones del último mes. Pide tu código a tu delegado/a sindical de Intersindical Salut.</div>
   </form>
 </div>
 
@@ -172,19 +185,23 @@
   <div id="topbar">
     <div class="twrap">
       <nav class="tabs">
-        <button class="tab on" id="tabBuscar">Por nombre</button>
-        <button class="tab" id="tabResumen">Resumen</button>
+        <button class="tab on" id="tabBuscar" data-i18n="tab_nombre">Por nombre</button>
+        <button class="tab" id="tabResumen" data-i18n="tab_resumen">Resumen</button>
       </nav>
-      <select id="fContr" style="width:auto" title="Qué contratos se muestran en detalle">
-        <option value="">Todos los contratos</option>
-        <option value="C">Cortos (5 días o menos)</option>
-        <option value="L">No cortos (más de 5 días)</option>
-        <option value="X">Indeterminados</option>
-        <option value="V">Vacantes (interinidad)</option>
+      <span class="langbtns" role="group" aria-label="Idioma">
+        <button type="button" class="langbtn" data-lang="es">ES</button>
+        <button type="button" class="langbtn" data-lang="va">VA</button>
+      </span>
+      <select id="fContr" style="width:auto" title="Qué contratos se muestran en detalle" data-i18n-title="fcontr_title">
+        <option value="" data-i18n="fcontr_todos">Todos los contratos</option>
+        <option value="C" data-i18n="fcontr_c">Cortos (5 días o menos)</option>
+        <option value="L" data-i18n="fcontr_l">No cortos (más de 5 días)</option>
+        <option value="X" data-i18n="fcontr_x">Indeterminados</option>
+        <option value="V" data-i18n="fcontr_v">Vacantes (interinidad)</option>
       </select>
       <select id="fMes" style="width:auto"></select>
-      <span class="ses">Sesión: <b id="sesNombre"></b></span>
-      <button type="button" class="link-btn" id="logoutBtn">Cambiar de usuario</button>
+      <span class="ses"><span data-i18n="sesion">Sesión:</span> <b id="sesNombre"></b></span>
+      <button type="button" class="link-btn" id="logoutBtn" data-i18n="cambiar_usuario">Cambiar de usuario</button>
     </div>
   </div>
 
@@ -193,11 +210,11 @@
       <div class="brand">
         <img class="logo" src="icon-512.png" alt="Intersindical Salut Orihuela">
         <div>
-          <h1>INTERSINDICAL SALUT Orihuela · BOLSA Sanidad GVA</h1>
-          <p class="brand-desc">Consulta tu posición en la bolsa de trabajo, los contratos de los últimos meses (fechas de inicio y fin) y busca a cualquier persona por nombre.</p>
+          <h1 data-i18n="marca">INTERSINDICAL SALUT Orihuela · BOLSA Sanidad GVA</h1>
+          <p class="brand-desc" data-i18n="brand_desc">Consulta tu posición en la bolsa de trabajo, los contratos de los últimos meses (fechas de inicio y fin) y busca a cualquier persona por nombre.</p>
         </div>
       </div>
-      <div class="stamp">▦ Datos actualizados a:<br><span class="stampn" id="fechaActualizacion">—</span></div>
+      <div class="stamp"><span data-i18n="stamp">▦ Datos actualizados a:</span><br><span class="stampn" id="fechaActualizacion">—</span></div>
     </div>
   </header>
 
@@ -208,24 +225,24 @@
         <div class="kpis" id="kpis" style="margin:.7rem 0 0"></div>
       </details>
       <div class="filters">
-        <div class="field"><label>Departamento</label><select id="fDpto"></select></div>
-        <div class="field"><label>Categoría</label><select id="fCat"></select></div>
-        <div class="field"><label>Bolsa</label>
+        <div class="field"><label data-i18n="departamento">Departamento</label><select id="fDpto"></select></div>
+        <div class="field"><label data-i18n="categoria">Categoría</label><select id="fCat"></select></div>
+        <div class="field"><label data-i18n="bolsa">Bolsa</label>
           <select id="fTipo">
-            <option value="">Ordinaria + Promoción interna</option>
-            <option value="o">Solo ordinarias</option>
-            <option value="pi">Solo promoción interna</option>
+            <option value="" data-i18n="tipo_ambas">Ordinaria + Promoción interna</option>
+            <option value="o" data-i18n="tipo_ord">Solo ordinarias</option>
+            <option value="pi" data-i18n="tipo_pi">Solo promoción interna</option>
           </select>
         </div>
       </div>
       <div class="twrap">
         <table>
           <thead><tr>
-            <th>Categoría</th><th>Dpto</th><th>Bolsa</th>
-            <th style="text-align:right">Candidatos</th>
-            <th style="text-align:right">Contratos</th>
-            <th style="text-align:right">Llamadas</th>
-            <th>Último puesto llamado</th><th></th>
+            <th data-i18n="categoria">Categoría</th><th data-i18n="dpto">Dpto</th><th data-i18n="bolsa">Bolsa</th>
+            <th style="text-align:right" data-i18n="th_candidatos">Candidatos</th>
+            <th style="text-align:right" data-i18n="th_contratos">Contratos</th>
+            <th style="text-align:right" data-i18n="th_llamadas">Llamadas</th>
+            <th data-i18n="th_ultimo">Último puesto llamado</th><th></th>
           </tr></thead>
           <tbody id="tbody"></tbody>
         </table>
@@ -241,19 +258,19 @@
             <div class="llamchips" id="gLlamChips"></div>
           </div>
           <div class="box">
-            <h3>¿Cuánto queda?</h3>
+            <h3 data-i18n="cuanto_queda">¿Cuánto queda?</h3>
             <div id="kBuckets"></div>
-            <div class="field" id="kPf" style="display:none;margin-top:.6rem"><label>Perfil de enfermería</label>
+            <div class="field" id="kPf" style="display:none;margin-top:.6rem"><label data-i18n="perfil_enf">Perfil de enfermería</label>
               <select id="pfSel" style="max-width:280px"></select>
-              <div class="mini" style="margin-top:.25rem">Cuenta solo personas con ese perfil anotado en la bolsa.</div>
+              <div class="mini" style="margin-top:.25rem" data-i18n="perfil_enf_hint">Cuenta solo personas con ese perfil anotado en la bolsa.</div>
             </div>
-            <div class="mini" style="margin-bottom:.6rem">Marca qué situaciones de bolsa cuentan como "por delante".</div>
-            <div class="field"><label>Tu puesto en esta bolsa</label>
-              <input type="text" id="fPuesto" inputmode="numeric" placeholder="nº de puesto" style="max-width:170px">
+            <div class="mini" style="margin-bottom:.6rem" data-i18n="buckets_hint">Marca qué situaciones de bolsa cuentan como "por delante".</div>
+            <div class="field"><label data-i18n="tu_puesto">Tu puesto en esta bolsa</label>
+              <input type="text" id="fPuesto" inputmode="numeric" placeholder="nº de puesto" data-i18n-placeholder="ph_puesto" style="max-width:170px">
               <div class="mini" id="pTuNombre" style="margin-top:.3rem;font-weight:600;color:var(--red-deep)"></div>
             </div>
-            <div id="estOut" class="mini">Escribe tu nº de puesto.</div>
-            <button type="button" class="compartirBtn" id="compartirBtn" style="display:none">Compartir consulta ↗</button>
+            <div id="estOut" class="mini" data-i18n="escribe_puesto">Escribe tu nº de puesto.</div>
+            <button type="button" class="compartirBtn" id="compartirBtn" style="display:none" data-i18n="compartir_btn">Compartir consulta ↗</button>
             <details class="barsdet" id="detMayores" style="display:none;margin-top:.8rem">
               <summary id="lMayores"></summary>
               <div class="llamchips" id="mayChips" style="margin-top:.5rem"></div>
@@ -273,8 +290,8 @@
 
     <section id="viewBuscar" style="display:none">
       <div class="filters">
-        <div class="field" style="max-width:430px"><label>Nombre y apellidos (o parte)</label>
-          <input type="text" id="fNombre" placeholder="p. ej. GARCIA LOPEZ MARIA" autocomplete="off">
+        <div class="field" style="max-width:430px"><label data-i18n="nombre_apellidos">Nombre y apellidos (o parte)</label>
+          <input type="text" id="fNombre" placeholder="p. ej. GARCIA LOPEZ MARIA" data-i18n-placeholder="ph_nombre" autocomplete="off">
         </div>
       </div>
       <div class="search-res" id="searchRes"></div>
@@ -282,18 +299,18 @@
         <h2 id="pTitle"></h2>
         <div class="sub" id="pSub"></div>
         <div class="box" style="margin-bottom:1rem">
-          <h3>Situación actual en la bolsa</h3>
+          <h3 data-i18n="sit_actual">Situación actual en la bolsa</h3>
           <div id="pBolsa"></div>
         </div>
         <div class="box">
-          <h3>Contratos en el período de datos (Elche, Orihuela y Torrevieja)</h3>
+          <h3 data-i18n="contratos_periodo">Contratos en el período de datos (Elche, Orihuela y Torrevieja)</h3>
           <ul class="contrats" id="pContratos"></ul>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer data-i18n="footer">
     Herramienta de Intersindical Salut Orihuela para el personal de la sanidad pública valenciana.
     Combina la situación en bolsa con el listado de contrataciones. Resultado NO oficial, uso orientativo.
   </footer>
@@ -312,12 +329,252 @@ function nnorm(s){
     .replace(/[^A-Z ]/g, ' ')
     .replace(/\s+/g, ' ').trim();
 }
-const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MESES_ES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MESES_VA = ['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+let MESES = MESES_ES;
 function mesTxt(m){ const p = m.split('-'); return MESES[+p[1] - 1] + ' ' + p[0]; }
 function toISO(d){ return new Date(Date.UTC(1970, 0, 1) + d * 86400000).toISOString().slice(0, 10); }
 function toMonth(d){ return toISO(d).slice(0, 7); }
 function dTxt(d){ if (d == null) return 'sin fin'; const p = toISO(d).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
 function fechaTxt(iso){ const p = String(iso).split('-'); return (+p[2]) + ' de ' + MESES[+p[1] - 1] + ' de ' + p[0]; }
+
+/* ---------- idioma: castellano / valencià ---------- */
+const LANG_KEY = 'intersindical_panel_lang';
+let LANG = 'es';
+try { LANG = localStorage.getItem(LANG_KEY) === 'va' ? 'va' : 'es'; } catch (e) {}
+
+const I18N = {
+  es: {
+    marca: 'INTERSINDICAL SALUT Orihuela · BOLSA Sanidad GVA',
+    login_desc: 'Acceso exclusivo para personas afiliadas a Intersindical Salut. Si no tienes código de acceso, solicítalo a tu delegado/a sindical.',
+    nombre: 'Nombre', codigo: 'Código de acceso', entrar: 'Entrar',
+    ver_codigo_title: 'Mostrar/ocultar el código', ver_mostrar: 'Mostrar', ver_ocultar: 'Ocultar',
+    login_foot: 'Combina tu situación en la bolsa de trabajo (actualización quincenal) con las contrataciones del último mes. Pide tu código a tu delegado/a sindical de Intersindical Salut.',
+    err_nombre: 'Escribe tu nombre.',
+    err_codigo: 'Código de acceso incorrecto. Solicítalo a tu delegado/a sindical.',
+    tab_nombre: 'Por nombre', tab_resumen: 'Resumen',
+    fcontr_title: 'Qué contratos se muestran en detalle',
+    fcontr_todos: 'Todos los contratos', fcontr_c: 'Cortos (5 días o menos)', fcontr_l: 'No cortos (más de 5 días)',
+    fcontr_x: 'Indeterminados', fcontr_v: 'Vacantes (interinidad)',
+    sesion: 'Sesión:', cambiar_usuario: 'Cambiar de usuario',
+    brand_desc: 'Consulta tu posición en la bolsa de trabajo, los contratos de los últimos meses (fechas de inicio y fin) y busca a cualquier persona por nombre.',
+    stamp: '\u25a6 Datos actualizados a:',
+    departamento: 'Departamento', categoria: 'Categoría', bolsa: 'Bolsa', dpto: 'Dpto',
+    tipo_ambas: 'Ordinaria + Promoción interna', tipo_ord: 'Solo ordinarias', tipo_pi: 'Solo promoción interna',
+    th_candidatos: 'Candidatos', th_contratos: 'Contratos', th_llamadas: 'Llamadas', th_ultimo: 'Último puesto llamado',
+    cuanto_queda: '¿Cuánto queda?',
+    perfil_enf: 'Perfil de enfermería',
+    perfil_enf_hint: 'Cuenta solo personas con ese perfil anotado en la bolsa.',
+    buckets_hint: 'Marca qué situaciones de bolsa cuentan como "por delante".',
+    tu_puesto: 'Tu puesto en esta bolsa', ph_puesto: 'nº de puesto',
+    escribe_puesto: 'Escribe tu nº de puesto.',
+    compartir: 'Compartir consulta', compartir_btn: 'Compartir consulta ↗',
+    compartir_desc: 'Imagen lista para enviar por WhatsApp o donde quieras, y el texto por si lo prefieres pegar.',
+    copiar_texto: 'Copiar texto', copiado: '¡Copiado!', descargar_img: 'Descargar imagen', cerrar: 'Cerrar',
+    nombre_apellidos: 'Nombre y apellidos (o parte)', ph_nombre: 'p. ej. GARCIA LOPEZ MARIA',
+    sit_actual: 'Situación actual en la bolsa',
+    contratos_periodo: 'Contratos en el período de datos (Elche, Orihuela y Torrevieja)',
+    footer: 'Herramienta de Intersindical Salut Orihuela para el personal de la sanidad pública valenciana. Combina la situación en bolsa con el listado de contrataciones. Resultado NO oficial, uso orientativo.',
+    todos: 'Todos', todas: 'Todas',
+    kpi_contratos: 'Contratos del mes', kpi_personas: 'Personas contratadas',
+    kpi_cortos: 'Cortos (5 días o menos)', kpi_mas5: 'Más de 5 días',
+    kpi_indet: 'Indeterminados', kpi_vac: 'Vacantes (interinidad)',
+    kpi_sum: 'Datos del mes · {n} contratos · {c} cortos · {v} vacantes — toca para ver el desglose',
+    ver_mas: 'ver ›',
+    bolsa_datos: 'Bolsa con datos del ', contr_hasta: ' · contratos hasta el ', candidatos: 'candidatos',
+    bolsas_contrato_mes: 'Personas de esta bolsa con contrato, por mes',
+    dur_c: 'cortos', dur_l: 'no cortos', dur_x: 'indeterminados', dur_v: 'vacantes',
+    llamados_en: 'Llamados en ',
+    unidad_meses: 'meses', unidad_dia: 'día', aprox: ' aproximadamente',
+    turno_ya: 'Tu turno ya', turno_excl: '¡Tu turno ya!',
+    por_delante: ' por delante', perfil_lbl: ' · perfil: ',
+    est_detail: 'candidatos con las situaciones marcadas y nº menor al tuyo · ',
+    media_lbl: 'media ', llamadas_mes: ' llamadas/mes (últimos 6 meses)',
+    llamada_en: 'llamada en ',
+    no_figura: 'Ese puesto no figura en esta bolsa (revisa el número, o el turno si es promoción interna).',
+    num_lbl: 'Nº ',
+    tipo_vacante: 'vacante', tipo_corto: 'corto', tipo_mas5: 'más de 5 días', tipo_indet: 'indeterminado',
+    puesto_lbl: 'puesto ',
+    may_lbl: 'Contratos asignados con nº de puesto mayor que el ', men_lbl: 'Contratos asignados con nº de puesto menor que el ',
+    ningun_may: '— Ningún contrato con nº mayor al tuyo en el periodo de datos.',
+    ningun_men: '— Ningún contrato con nº menor al tuyo en el periodo de datos.',
+    info_hubo1: 'En ', info_hubo2: ' hubo ', info_hubo3: ' personas de esta bolsa con contrato',
+    info_pornombre: ' (por nombre).', info_ultimo: ' Último contrato: ',
+    info_siguiente: ' El siguiente puesto ', info_nollamado: ' no llamado es el ', perfil_par: ' (perfil: ',
+    info_nohubo1: 'En ', info_nohubo2: ' no hubo contratos',
+    info_nohubo3: ' que recayeran en personas de esta bolsa (por nombre).',
+    nadie_bolsa: '— Nadie de esta bolsa.',
+    sin_coinc: 'Sin coincidencias.',
+    ver_title: 'Ver esta bolsa y este puesto en el Resumen',
+    abrir_title: 'Abrir esta bolsa en el Resumen con este puesto',
+    p_sub: 'Referencia: bolsa del ',
+    ult_llamada: 'últ. llamada: ', sin_fin: 'sin fin',
+    tag_ord: 'ordinario', tag_pi: 'prom. interna', tag_breve: 'breve',
+    j_atc: 'jornada ATC', j_ord: 'jornada ordinaria', j_par: 'jornada parcial',
+    ningun_contr: 'Ningún contrato en el período de datos.',
+    todos_perfiles: 'Todos los perfiles', sin_perfil: 'Sin perfil', sin_perfil_txt: 'sin perfil',
+    otras_sit: 'Otras situaciones de bolsa (', incluye: 'incluye: ',
+    card_nombre: 'Nombre', card_categoria: 'Categoría', card_departamento: 'Departamento', card_puesto: 'Puesto',
+    card_delante: 'CANDIDATOS POR DELANTE', card_segun: 'SEGÚN LAS SITUACIONES MARCADAS', card_perfil: 'Perfil: ', card_de: ' de ',
+    txt_header: 'INTERSINDICAL SALUT Orihuela · BOLSA Sanidad GVA',
+    txt_consulta: 'Consulta del ', txt_nombre: 'Nombre: ', txt_puesto: 'Puesto: ', txt_situaciones: 'Situaciones: ',
+    txt_perfil: 'Perfil: ', txt_delante: 'Candidatos por delante: ',
+    txt_bolsa_a: 'Bolsa de trabajo a ', txt_nooficial: '_Resultado orientativo no oficial_',
+    txt_nooficial_sin: 'Resultado orientativo no oficial',
+    share_title: 'Consulta · Bolsa Sanidad GVA',
+    prom_int_full: ' · Promoción interna'
+  },
+  va: {
+    marca: 'INTERSINDICAL SALUT Orihuela · BORSA Sanitat GVA',
+    login_desc: "Accés exclusiu per a persones afiliades a Intersindical Salut. Si no tens codi d'accés, sol·licita'l al teu delegat/a sindical.",
+    nombre: 'Nom', codigo: "Codi d'accés", entrar: 'Entra',
+    ver_codigo_title: 'Mostrar/amagar el codi', ver_mostrar: 'Mostra', ver_ocultar: 'Amaga',
+    login_foot: "Combina la teua situació en la borsa de treball (actualització quinzenal) amb les contractacions de l'últim mes. Demana el teu codi al teu delegat/a sindical d'Intersindical Salut.",
+    err_nombre: 'Escriu el teu nom.',
+    err_codigo: "Codi d'accés incorrecte. Sol·licita'l al teu delegat/a sindical.",
+    tab_nombre: 'Pel nom', tab_resumen: 'Resum',
+    fcontr_title: 'Quins contractes es mostren en detall',
+    fcontr_todos: 'Tots els contractes', fcontr_c: 'Curts (5 dies o menys)', fcontr_l: 'No curts (més de 5 dies)',
+    fcontr_x: 'Indeterminats', fcontr_v: 'Vacants (interinitat)',
+    sesion: 'Sessió:', cambiar_usuario: "Canviar d'usuari",
+    brand_desc: "Consulta la teua posició en la borsa de treball, els contractes dels últims mesos (dates d'inici i de fi) i busca qualsevol persona pel nom.",
+    stamp: '\u25a6 Dades actualitzades a:',
+    departamento: 'Departament', categoria: 'Categoria', bolsa: 'Borsa', dpto: 'Dpt.',
+    tipo_ambas: 'Ordinària + Promoció interna', tipo_ord: 'Només ordinàries', tipo_pi: 'Només promoció interna',
+    th_candidatos: 'Candidats', th_contratos: 'Contractes', th_llamadas: 'Crides', th_ultimo: 'Últim lloc cridat',
+    cuanto_queda: 'Quant queda?',
+    perfil_enf: "Perfil d'infermeria",
+    perfil_enf_hint: 'Compta només persones amb este perfil anotat en la borsa.',
+    buckets_hint: 'Marca quines situacions de borsa compten com a "per davant".',
+    tu_puesto: 'El teu lloc en esta borsa', ph_puesto: 'núm. de lloc',
+    escribe_puesto: 'Escriu el teu núm. de lloc.',
+    compartir: 'Compartir consulta', compartir_btn: 'Compartir consulta ↗',
+    compartir_desc: 'Imatge a punt per a enviar per WhatsApp o on vullgues, i el text per si el preferix enganxar.',
+    copiar_texto: 'Copiar text', copiado: 'Copiat!', descargar_img: 'Descarregar la imatge', cerrar: 'Tancar',
+    nombre_apellidos: 'Nom i cognoms (o part)', ph_nombre: 'p. ex. GARCIA LOPEZ MARIA',
+    sit_actual: 'Situació actual en la borsa',
+    contratos_periodo: 'Contractes en el període de dades (Elx, Orihuela i Torrevieja)',
+    footer: "Eina d'Intersindical Salut Orihuela per al personal de la sanitat pública valenciana. Combina la situació en borsa amb el llistat de contractacions. Resultat NO oficial, ús orientatiu.",
+    todos: 'Tots', todas: 'Totes',
+    kpi_contratos: 'Contractes del mes', kpi_personas: 'Persones contractades',
+    kpi_cortos: 'Curts (5 dies o menys)', kpi_mas5: 'Més de 5 dies',
+    kpi_indet: 'Indeterminats', kpi_vac: 'Vacants (interinitat)',
+    kpi_sum: 'Dades del mes · {n} contractes · {c} curts · {v} vacants — toca per a vore el desglose',
+    ver_mas: 'vore ›',
+    bolsa_datos: 'Borsa amb dades del ', contr_hasta: ' · contractes fins al ', candidatos: 'candidats',
+    bolsas_contrato_mes: "Persones d'esta borsa amb contracte, per mes",
+    dur_c: 'curts', dur_l: 'no curts', dur_x: 'indeterminats', dur_v: 'vacants',
+    llamados_en: 'Cridats en ',
+    unidad_meses: 'mesos', unidad_dia: 'dia', aprox: ' aproximadament',
+    turno_ya: 'El teu torn ja', turno_excl: '¡El teu torn ja!',
+    por_delante: ' per davant', perfil_lbl: ' · perfil: ',
+    est_detail: 'candidats amb les situacions marcades i núm. menor al teu · ',
+    media_lbl: 'mitjana ', llamadas_mes: ' crides/mes (darrers 6 mesos)',
+    llamada_en: 'crida en ',
+    no_figura: 'Este lloc no figura en esta borsa (revisa el número, o el torn si és promoció interna).',
+    num_lbl: 'Núm. ',
+    tipo_vacante: 'vacant', tipo_corto: 'curt', tipo_mas5: 'més de 5 dies', tipo_indet: 'indeterminat',
+    puesto_lbl: 'lloc ',
+    may_lbl: 'Contractes assignats amb núm. de lloc major que el ', men_lbl: 'Contractes assignats amb núm. de lloc menor que el ',
+    ningun_may: '— Cap contracte amb núm. major al teu en el període de dades.',
+    ningun_men: '— Cap contracte amb núm. menor al teu en el període de dades.',
+    info_hubo1: 'En ', info_hubo2: ' hi hagué ', info_hubo3: " persones d'esta borsa amb contracte",
+    info_pornombre: ' (pel nom).', info_ultimo: ' Últim contracte: ',
+    info_siguiente: ' El següent lloc ', info_nollamado: ' no cridat és el ', perfil_par: ' (perfil: ',
+    info_nohubo1: 'En ', info_nohubo2: ' no hi hagué contractes',
+    info_nohubo3: " que recayeren en persones d'esta borsa (pel nom).",
+    nadie_bolsa: "— Ningú d'esta borsa.",
+    sin_coinc: 'Cap coincidència.',
+    ver_title: 'Vore esta borsa i este lloc en el Resum',
+    abrir_title: "Obrir esta borsa en el Resum amb este lloc",
+    p_sub: 'Referència: borsa del ',
+    ult_llamada: 'últ. crida: ', sin_fin: 'sense fi',
+    tag_ord: 'ordinari', tag_pi: 'prom. interna', tag_breve: 'breu',
+    j_atc: 'jornada ATC', j_ord: 'jornada ordinària', j_par: 'jornada parcial',
+    ningun_contr: 'Cap contracte en el període de dades.',
+    todos_perfiles: 'Tots els perfils', sin_perfil: 'Sense perfil', sin_perfil_txt: 'sense perfil',
+    otras_sit: 'Altres situacions de borsa (', incluye: 'inclou: ',
+    card_nombre: 'Nom', card_categoria: 'Categoria', card_departamento: 'Departament', card_puesto: 'Lloc',
+    card_delante: 'CANDIDATS PER DAVANT', card_segun: 'SEGONS LES SITUACIONS MARCADES', card_perfil: 'Perfil: ', card_de: ' de ',
+    txt_header: 'INTERSINDICAL SALUT Orihuela · BORSA Sanitat GVA',
+    txt_consulta: 'Consulta del ', txt_nombre: 'Nom: ', txt_puesto: 'Lloc: ', txt_situaciones: 'Situacions: ',
+    txt_perfil: 'Perfil: ', txt_delante: 'Candidats per davant: ',
+    txt_bolsa_a: 'Borsa de treball a ', txt_nooficial: '_Resultat orientatiu no oficial_',
+    txt_nooficial_sin: 'Resultat orientatiu no oficial',
+    share_title: 'Consulta · Borsa Sanitat GVA',
+    prom_int_full: ' · Promoció interna'
+  }
+};
+
+const CAT_VA = {
+  'Administrativo/a': 'Administratiu/va',
+  'Auxiliar Administrativo/a': 'Auxiliar Administratiu/va',
+  'Celador/a': 'Zelador/a',
+  'Enfermera/o': 'Infermer/a',
+  'TCAE': 'TCAI',
+  'T.E. Laboratorio': 'T.E. Laboratori',
+  'T.E. Imagen p/ Diagnóstico': 'T.E. Imatge p/ Diagnòstic',
+  'Técnico/a Farmacia': 'Tècnic/a Farmàcia',
+  'T.E. Anatomía Patológica': 'T.E. Anatomia Patològica',
+  'Óptico-Optometrista': 'Òptic-Optometrista',
+  'Técnico/a Función Administrativa': 'Tècnic/a Funció Administrativa',
+  'Gestión Función Administrativa': 'Gestió Funció Administrativa'
+};
+const PERFIL_VA = {
+  'Hemodinámica': 'Hemodinàmica',
+  'Hemodiálisis': 'Hemodiàlisi',
+  'Intervencionismo': 'Intervencionisme',
+  'Área de pacientes críticos': 'Àrea de pacients crítics',
+  'Área de quirófano': 'Àrea de quiròfan'
+};
+const TNOM_VA = {
+  'Acumulación de tareas': 'Acumulació de tasques',
+  'ATC/Guardias': 'ATC/Guàrdies',
+  'Interinidad (vacante)': 'Interinitat (vacant)',
+  'Sustitución (también reserva de plaza)': 'Substitució (també reserva de plaça)'
+};
+function T(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.es[k] || k; }
+function tCat(c){ return (LANG === 'va' && CAT_VA[c]) ? CAT_VA[c] : c; }
+function tPerfil(p){ return (LANG === 'va' && PERFIL_VA[p]) ? PERFIL_VA[p] : p; }
+function tTnom(k){ const v = DATA.tnom[k] || k; return (LANG === 'va' && TNOM_VA[v]) ? TNOM_VA[v] : v; }
+
+function aplicarEstatico(){
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    el.textContent = (el.id === 'verCodigo' && el.type === 'text') ? T('ver_ocultar') : T(k);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => el.setAttribute('placeholder', T(el.getAttribute('data-i18n-placeholder'))));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => el.setAttribute('title', T(el.getAttribute('data-i18n-title'))));
+  const porId = { tabBuscar: 'tab_nombre', tabResumen: 'tab_resumen', logoutBtn: 'cambiar_usuario',
+    estOut: 'escribe_puesto', compartirBtn: 'compartir_btn', shareCopy: 'copiar_texto',
+    shareDl: 'descargar_img', shareClose: 'cerrar' };
+  Object.keys(porId).forEach(id => { const el = $(id); if (el) el.textContent = T(porId[id]); });
+  const phPorId = { fPuesto: 'ph_puesto', fNombre: 'ph_nombre' };
+  Object.keys(phPorId).forEach(id => { const el = $(id); if (el && el.setAttribute) el.setAttribute('placeholder', T(phPorId[id])); });
+  const vc = $('verCodigo');
+  if (vc) vc.textContent = (vc.type === 'text') ? T('ver_ocultar') : T('ver_mostrar');
+  document.querySelectorAll('.langbtn').forEach(b => {
+    if (b.classList && b.classList.toggle) b.classList.toggle('on', b.getAttribute('data-lang') === LANG);
+  });
+}
+function applyLanguage(lang){
+  LANG = (lang === 'va') ? 'va' : 'es';
+  try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
+  MESES = LANG === 'va' ? MESES_VA : MESES_ES;
+  aplicarEstatico();
+  if (!$('appRoot') || $('appRoot').style.display !== 'block') return;
+  construirFiltros();
+  opcionesMes();
+  renderKpis(); renderTabla();
+  if (GSEL != null) renderGrupo(GSEL);
+  if (typeof ULTIMA_NI !== 'undefined' && ULTIMA_NI != null) showPersona(ULTIMA_NI);
+  renderSearch();
+  $('fechaActualizacion').textContent = fechaTxt(DATA.fBolsa);
+}
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest ? e.target.closest('.langbtn') : null;
+  if (b) applyLanguage(b.getAttribute('data-lang'));
+});
 
 /* ---------- sesion recordada en el dispositivo ---------- */
 function guardarSesion(v){ try { localStorage.setItem(AUTH_KEY, JSON.stringify(v)); } catch (e) {} }
@@ -338,8 +595,8 @@ function show(v){
   $('loginForm').addEventListener('submit', e => {
     e.preventDefault();
     const n = $('loginNombre').value.trim(), er = $('loginError');
-    if (!n){ er.textContent = 'Escribe tu nombre.'; er.style.display = 'block'; return; }
-    if ($('loginCodigo').value !== CODE){ er.textContent = 'Código de acceso incorrecto. Solicítalo a tu delegado/a sindical.'; er.style.display = 'block'; return; }
+    if (!n){ er.textContent = T('err_nombre'); er.style.display = 'block'; return; }
+    if ($('loginCodigo').value !== CODE){ er.textContent = T('err_codigo'); er.style.display = 'block'; return; }
     guardarSesion({ nombre: n, ts: Date.now() });
     show({ nombre: n });
   });
@@ -352,7 +609,7 @@ function show(v){
     const i = $('loginCodigo');
     const ver = i.type === 'password';
     i.type = ver ? 'text' : 'password';
-    $('verCodigo').textContent = ver ? 'Ocultar' : 'Mostrar';
+    $('verCodigo').textContent = ver ? T('ver_ocultar') : T('ver_mostrar');
   });
 })();
 
@@ -389,7 +646,7 @@ const MESES_LIST = (() => { const s = new Set(); DATA.contratos.forEach(r => s.a
 let TAB = 'resumen', MES = MESES_LIST[MESES_LIST.length - 1], DUR = '', GSEL = null;
 const BORDEN = DATA.bOrden || ['D', 'E', 'U', 'A', 'V', 'W', 'B', 'R', 'N', 'O'];
 const BSEL = new Set(['D', 'E', 'U']);
-const DUR_LBL = { C: 'cortos', L: 'no cortos', X: 'indeterminados', V: 'vacantes' };
+const DUR_KEY = { C: 'dur_c', L: 'dur_l', X: 'dur_x', V: 'dur_v' };
 function setTab(t){
   TAB = t;
   $('tabResumen').classList.toggle('on', t === 'resumen');
@@ -483,15 +740,14 @@ function renderKpis(){
   });
   const personas = new Set(rows.map(r => r[0])).size;
   $('kpis').innerHTML = [
-    [rows.length, 'Contratos del mes'],
-    [personas, 'Personas contratadas'],
-    [cortos, 'Cortos (5 días o menos)'],
-    [rows.length - cortos - (rows.filter(r => esCorto(r[4], r[5]) === null).length), 'Más de 5 días'],
-    [indet, 'Indeterminados'],
-    [vac, 'Vacantes (interinidad)']
+    [rows.length, T('kpi_contratos')],
+    [personas, T('kpi_personas')],
+    [cortos, T('kpi_cortos')],
+    [rows.length - cortos - (rows.filter(r => esCorto(r[4], r[5]) === null).length), T('kpi_mas5')],
+    [indet, T('kpi_indet')],
+    [vac, T('kpi_vac')]
   ].map(k => '<div class="kpi"><div class="n">' + k[0] + '</div><div class="l">' + ncell(k[1]) + '</div></div>').join('');
-  $('kpiSum').textContent = 'Datos del mes · ' + rows.length + ' contratos · '
-    + cortos + ' cortos · ' + vac + ' vacantes — toca para ver el desglose';
+  $('kpiSum').textContent = T('kpi_sum').replace('{n}', rows.length).replace('{c}', cortos).replace('{v}', vac);
 }
 
 /* ---------- tabla de grupos ---------- */
@@ -519,13 +775,13 @@ function renderTabla(){
     const maxL = llamPos.size ? Math.max(...llamPos) : null;
     const tr = document.createElement('tr');
     tr.className = 'grprow' + (GSEL === i ? ' sel' : '');
-    tr.innerHTML = '<td>' + ncell(g.cat) + '</td><td>' + ncell(g.dpto) + '</td>'
+    tr.innerHTML = '<td>' + ncell(tCat(g.cat)) + '</td><td>' + ncell(g.dpto) + '</td>'
       + '<td>' + (g.pi ? '<span class="chip">Pi</span>' : '<span class="chip nan">Ord</span>') + '</td>'
       + '<td style="text-align:right">' + g.filas.length + '</td>'
       + '<td style="text-align:right">' + (nC || '<span class="muted">0</span>') + '</td>'
       + '<td style="text-align:right">' + (llamPos.size || '<span class="muted">0</span>') + '</td>'
       + '<td>' + (maxL != null ? '<span class="pill">' + maxL + '</span>' : '<span class="muted">—</span>') + '</td>'
-      + '<td class="mini">ver ›</td>';
+      + '<td class="mini">' + T('ver_mas') + '</td>';
     tr.addEventListener('click', () => {
       GSEL = i;
       renderTabla();
@@ -536,11 +792,14 @@ function renderTabla(){
     tb.appendChild(tr);
   });
 }
-function initFiltros(){
+function construirFiltros(){
   const dpts = [...new Set(GRUPOS.map(g => g.dpto))].sort();
-  $('fDpto').innerHTML = '<option value="">Todos</option>' + dpts.map(d => '<option>' + ncell(d) + '</option>').join('');
+  $('fDpto').innerHTML = '<option value="">' + T('todos') + '</option>' + dpts.map(d => '<option value="' + ncell(d) + '">' + ncell(d) + '</option>').join('');
   const cats = [...new Set(GRUPOS.map(g => g.cat))].sort((a, b) => a.localeCompare(b, 'es'));
-  $('fCat').innerHTML = '<option value="">Todas</option>' + cats.map(c => '<option>' + ncell(c) + '</option>').join('');
+  $('fCat').innerHTML = '<option value="">' + T('todas') + '</option>' + cats.map(c => '<option value="' + ncell(c) + '">' + ncell(tCat(c)) + '</option>').join('');
+}
+function initFiltros(){
+  construirFiltros();
   ['fDpto', 'fCat', 'fTipo'].forEach(id => $(id).addEventListener('change', renderTabla));
 }
 
@@ -548,11 +807,11 @@ function initFiltros(){
 function renderGrupo(gi){
   window.__GI__ = gi;
   const g = GRUPOS[gi];
-  $('gTitle').textContent = g.cat + ' · ' + g.dpto + (g.pi ? ' · Promoción interna' : '');
-  $('gSub').textContent = 'Bolsa con datos del ' + DATA.fBolsa + ' · contratos hasta el ' + DATA.corte
-    + ' · ' + g.filas.length + ' candidatos · '
+  $('gTitle').textContent = tCat(g.cat) + ' · ' + g.dpto + (g.pi ? T('prom_int_full') : '');
+  $('gSub').textContent = T('bolsa_datos') + DATA.fBolsa + T('contr_hasta') + DATA.corte
+    + ' · ' + g.filas.length + ' ' + T('candidatos') + ' · '
     + Object.keys(g.cnt).map(b => g.cnt[b] + ' ' + DATA.bucketLbl[b].toLowerCase()).join(', ');
-  $('lBars').textContent = 'Personas de esta bolsa con contrato, por mes' + (DUR ? ' (' + DUR_LBL[DUR] + ')' : '');
+  $('lBars').textContent = T('bolsas_contrato_mes') + (DUR ? ' (' + T(DUR_KEY[DUR]) + ')' : '');
   const aAll = analisis(null, DUR);
   const cAll = aAll.cnt.get(gi) || {};
   const mesesBars = MESES_LIST.slice(-12);
@@ -586,7 +845,7 @@ function pfsDe(g, ni){
   const m = pfMapDe(g);
   const set = m ? m.get(ni) : null;
   if (!set || !g.pfLista) return [];
-  return [...set].map(i => g.pfLista[i]);
+  return [...set].map(i => tPerfil(g.pfLista[i]));
 }
 function filaPasaPf(g, f, pf){
   if (!pf) return true;
@@ -598,15 +857,15 @@ function pfEtiqueta(){
   const pf = pfValor();
   if (!pf) return '';
   const g = GRUPOS[window.__GI__];
-  return pf === '__none' ? 'sin perfil' : (g.pfLista ? g.pfLista[+pf] : '');
+  return pf === '__none' ? T('sin_perfil_txt') : (g.pfLista ? tPerfil(g.pfLista[+pf]) : '');
 }
 function renderPf(gi){
   const g = GRUPOS[gi];
   const box = $('kPf'), sel = $('pfSel');
   if (!g.pfLista){ pfActual = new Set(['']); sel.value = ''; box.style.display = 'none'; return; }
-  sel.innerHTML = '<option value="">Todos los perfiles</option>'
-    + '<option value="__none">Sin perfil</option>'
-    + g.pfLista.map((p, i) => '<option value="' + i + '">' + ncell(p) + '</option>').join('');
+  sel.innerHTML = '<option value="">' + T('todos_perfiles') + '</option>'
+    + '<option value="__none">' + T('sin_perfil') + '</option>'
+    + g.pfLista.map((p, i) => '<option value="' + i + '">' + ncell(tPerfil(p)) + '</option>').join('');
   sel.value = '';
   pfActual = new Set(['', '__none', ...g.pfLista.map((_, i) => String(i))]);
   box.style.display = '';
@@ -619,12 +878,12 @@ function renderBuckets(gi){
   const chkHtml = b =>
     '<label class="buckchk"><input type="checkbox" class="bucketChk" data-b="' + b + '"' + (BSEL.has(b) ? ' checked' : '') + '> '
     + ncell(DATA.bucketLbl[b]) + ' <span class="mini">(' + g.cnt[b] + ')</span></label>'
-    + (bs[b] && bs[b].length > 1 ? '<div class="mini bucksit">incluye: ' + bs[b].map(x => ncell(x)).join(' \u00b7 ') + '</div>' : '');
+    + (bs[b] && bs[b].length > 1 ? '<div class="mini bucksit">' + T('incluye') + bs[b].map(x => ncell(x)).join(' \u00b7 ') + '</div>' : '');
   const principales = order.filter(b => b === 'D' || b === 'E' || b === 'U');
   const otras = order.filter(b => b !== 'D' && b !== 'E' && b !== 'U');
   const totOtras = otras.reduce((a, b) => a + g.cnt[b], 0);
   $('kBuckets').innerHTML = principales.map(chkHtml).join('')
-    + (otras.length ? '<details class="otrasSit"><summary>Otras situaciones de bolsa (' + totOtras + ') ›</summary>'
+    + (otras.length ? '<details class="otrasSit"><summary>' + T('otras_sit') + totOtras + ') ›</summary>'
       + '<div style="margin-top:.4rem">' + otras.map(chkHtml).join('') + '</div></details>' : '');
   $('kBuckets').querySelectorAll('.bucketChk').forEach(ch => {
     ch.addEventListener('change', () => {
@@ -650,10 +909,10 @@ function renderEstim(gi){
   const g = GRUPOS[gi];
   const v = parseInt($('fPuesto').value, 10);
   const out = $('estOut');
-  if (isNaN(v)){ out.className = 'mini'; out.textContent = 'Escribe tu nº de puesto.'; $('pTuNombre').textContent = ''; $('compartirBtn').style.display = 'none'; $('detMayores').style.display = 'none'; $('detMenores').style.display = 'none'; return; }
+  if (isNaN(v)){ out.className = 'mini'; out.textContent = T('escribe_puesto'); $('pTuNombre').textContent = ''; $('compartirBtn').style.display = 'none'; $('detMayores').style.display = 'none'; $('detMenores').style.display = 'none'; return; }
   out.className = '';
   if (!g.filas.some(f => f[0] === v)){
-    out.innerHTML = '<span class="tag indent">—</span> <span class="mini">Ese puesto no figura en esta bolsa (revisa el número, o el turno si es promoción interna).</span>';
+    out.innerHTML = '<span class="tag indent">—</span> <span class="mini">' + T('no_figura') + '</span>';
     $('pTuNombre').textContent = ''; $('compartirBtn').style.display = 'none'; $('detMayores').style.display = 'none'; $('detMenores').style.display = 'none'; return;
   }
   const t = delantePorSitu(g, v, pfValor());
@@ -667,29 +926,29 @@ function renderEstim(gi){
     '<span class="tag' + (BSEL.has(b) ? ' largo' : '') + '">' + ncell(DATA.bucketLbl[b]) + ': ' + t[b] + '</span>'
   ).join(' ');
   const llamado = llamadosDe(gi, MES, DUR).has(v);
-  let grande, unidad = 'meses';
-  if (delante === 0){ grande = 'Tu turno ya'; }
+  let grande, unidad = T('unidad_meses');
+  if (delante === 0){ grande = T('turno_ya'); }
   else if (media <= 0){
     grande = '—';
     unidad = '¿?';
   } else {
     const dias = Math.max(1, Math.round(delante / media * 30.4));
-    if (est <= 1){ grande = '≈ ' + dias; unidad = 'día' + (dias === 1 ? '' : 's'); }
+    if (est <= 1){ grande = '≈ ' + dias; unidad = T('unidad_dia') + (dias === 1 ? '' : 's'); }
     else { grande = '≈ ' + est; }
   }
   const pfLbl = pfEtiqueta();
   let txt = '<div class="estwrap"><span class="big-est">' + grande + '</span>'
-    + '<span class="mini">' + unidad + (delante > 0 && media > 0 && est > 1 ? ' aproximadamente' : '') + '</span>'
-    + '<span class="estside">' + delante + ' por delante' + (pfLbl ? ' · perfil: ' + ncell(pfLbl) : '') + '</span></div>'
-    + '<div class="mini" style="margin-top:.4rem">candidatos con las situaciones marcadas y nº menor al tuyo · '
-    + (DUR ? DUR_LBL[DUR] + ': ' : '') + 'media ' + media.toFixed(1) + ' llamadas/mes (últimos 6 meses)</div>'
+    + '<span class="mini">' + unidad + (delante > 0 && media > 0 && est > 1 ? T('aprox') : '') + '</span>'
+    + '<span class="estside">' + delante + T('por_delante') + (pfLbl ? T('perfil_lbl') + ncell(pfLbl) : '') + '</span></div>'
+    + '<div class="mini" style="margin-top:.4rem">' + T('est_detail')
+    + (DUR ? T(DUR_KEY[DUR]) + ': ' : '') + T('media_lbl') + media.toFixed(1) + T('llamadas_mes') + '</div>'
     + (delante ? '<div style="margin-top:.5rem">' + desglose + '</div>' : '');
-  if (llamado) txt += '<div style="margin-top:.5rem"><span class="tag corto">⬤ llamada en ' + mesTxt(MES) + '</span></div>';
+  if (llamado) txt += '<div style="margin-top:.5rem"><span class="tag corto">⬤ ' + T('llamada_en') + mesTxt(MES) + '</span></div>';
   const fV = g.filas.find(f => f[0] === v);
-  const tEst = delante === 0 ? '¡Tu turno ya!' : (media <= 0 ? '¿?' : (grande + ' ' + unidad).trim());
-  LAST_EST = { nombre: NAMES[fV[1]], puesto: v, cat: g.cat + (g.pi ? ' · Promoción interna' : ''),
+  const tEst = delante === 0 ? T('turno_excl') : (media <= 0 ? '¿?' : (grande + ' ' + unidad).trim());
+  LAST_EST = { nombre: NAMES[fV[1]], puesto: v, cat: tCat(g.cat) + (g.pi ? T('prom_int_full') : ''),
                dpto: g.dpto, delante, tiempo: tEst, perfil: pfLbl };
-  $('pTuNombre').textContent = 'Nº ' + v + ' · ' + NAMES[fV[1]];
+  $('pTuNombre').textContent = T('num_lbl') + v + ' · ' + NAMES[fV[1]];
   $('compartirBtn').style.display = 'inline-block';
   out.innerHTML = txt;
   renderMayoresMenores(g);
@@ -697,12 +956,12 @@ function renderEstim(gi){
 /* contratos de esta categoría y departamento asignados con nº de puesto mayor/menor que el consultado */
 function pillContrato(c){
   const clas = claseContrato(c), corto = esCorto(c[4], c[5]);
-  const lbl = clas === 'V' ? 'vacante' : (corto === true ? 'corto' : (corto === false ? 'más de 5 días' : 'indeterminado'));
+  const lbl = clas === 'V' ? T('tipo_vacante') : (corto === true ? T('tipo_corto') : (corto === false ? T('tipo_mas5') : T('tipo_indet')));
   const cls = clas === 'V' ? 'indent' : (corto === true ? 'corto' : (corto === false ? 'largo' : ''));
   const fechas = dTxt(c[4]) + (c[5] != null ? '→' + dTxt(c[5]) : '');
-  const tnom = DATA.tnom[c[7]] || c[7];
+  const tnom = tTnom(c[7]);
   return '<span class="pill" title="' + ncell((DATA.ccats[c[1]] || '') + ' · ' + tnom + ' · ' + fechas) + '">'
-    + ncell(fechas) + ' · puesto ' + c[3] + ' · ' + ncell(NAMES[c[0]])
+    + ncell(fechas) + ' · ' + T('puesto_lbl') + c[3] + ' · ' + ncell(NAMES[c[0]])
     + (c[6] === 'P' ? ' · Pi' : '')
     + ' <span class="tag ' + cls + '">' + lbl + '</span></span>';
 }
@@ -714,12 +973,12 @@ function renderMayoresMenores(g){
   const ord = (a, b) => (b[4] - a[4]) || (a[3] - b[3]);
   const csMay = base.filter(c => c[3] > v).sort(ord);
   const csMen = base.filter(c => c[3] < v).sort(ord);
-  const sit = g.cat + ' · ' + g.dpto;
+  const sit = tCat(g.cat) + ' · ' + g.dpto;
   detM.style.display = ''; detN.style.display = '';
-  $('lMayores').textContent = 'Contratos asignados con nº de puesto mayor que el ' + v + ' (' + sit + '): ' + csMay.length;
-  $('mayChips').innerHTML = csMay.map(pillContrato).join('') || '<span class="mini">— Ningún contrato con nº mayor al tuyo en el periodo de datos.</span>';
-  $('lMenores').textContent = 'Contratos asignados con nº de puesto menor que el ' + v + ' (' + sit + '): ' + csMen.length;
-  $('menChips').innerHTML = csMen.map(pillContrato).join('') || '<span class="mini">— Ningún contrato con nº menor al tuyo en el periodo de datos.</span>';
+  $('lMayores').textContent = T('may_lbl') + v + ' (' + sit + '): ' + csMay.length;
+  $('mayChips').innerHTML = csMay.map(pillContrato).join('') || '<span class="mini">' + T('ningun_may') + '</span>';
+  $('lMenores').textContent = T('men_lbl') + v + ' (' + sit + '): ' + csMen.length;
+  $('menChips').innerHTML = csMen.map(pillContrato).join('') || '<span class="mini">' + T('ningun_men') + '</span>';
 }
 function renderLlamados(gi){
   const g = GRUPOS[gi];
@@ -736,8 +995,8 @@ function renderLlamados(gi){
       items.push({ p, f, c, clas, corto: esCorto(c[4], c[5]) });
     }
   }
-  const tipoContr = x => x.clas === 'V' ? 'vacante'
-    : (x.corto === true ? 'corto' : (x.corto === false ? 'más de 5 días' : 'indeterminado'));
+  const tipoContr = x => x.clas === 'V' ? T('tipo_vacante')
+    : (x.corto === true ? T('tipo_corto') : (x.corto === false ? T('tipo_mas5') : T('tipo_indet')));
   const clsContr = x => x.clas === 'V' ? 'indent' : (x.corto === true ? 'corto' : (x.corto === false ? 'largo' : ''));
   items.sort((a, b) => (b.c[4] - a.c[4]) || (a.p - b.p));
   const list = items.map(x => {
@@ -752,15 +1011,15 @@ function renderLlamados(gi){
   for (const f of g.filas){
     if (BSEL.has(f[2]) && !llamPos.has(f[0]) && filaPasaPf(g, f, pfL)){ siguiente = f[0]; break; }
   }
-  const queSit = BSEL.size === 1 ? ncell(DATA.bucketLbl[[...BSEL][0]]).toLowerCase() : 'en las situaciones marcadas';
-  $('gLlamTitle').textContent = 'Llamados en ' + mesTxt(MES) + (DUR ? ' (' + DUR_LBL[DUR] + ')' : '');
+  const queSit = BSEL.size === 1 ? ncell(DATA.bucketLbl[[...BSEL][0]]).toLowerCase() : T('en_sits');
+  $('gLlamTitle').textContent = T('llamados_en') + mesTxt(MES) + (DUR ? ' (' + T(DUR_KEY[DUR]) + ')' : '');
   $('gLlamInfo').textContent = llamPos.size
-    ? 'En ' + mesTxt(MES) + ' hubo ' + llamPos.size + ' personas de esta bolsa con contrato' + (DUR ? ' (' + DUR_LBL[DUR] + ')' : '') + ' (por nombre).'
-      + (items.length ? ' \u00daltimo contrato: ' + dTxt(items[0].c[4]) + ' a ' + NAMES[items[0].f[1]] + ' (puesto ' + items[0].p + ', ' + tipoContr(items[0]) + ').' : '')
-      + (siguiente != null ? ' El siguiente puesto ' + queSit + ' no llamado es el ' + siguiente
-        + (pfL ? ' (perfil: ' + ncell(pfEtiqueta()) + ')' : '') + '.' : '')
-    : 'En ' + mesTxt(MES) + ' no hubo contratos' + (DUR ? ' (' + DUR_LBL[DUR] + ')' : '') + ' que recayeran en personas de esta bolsa (por nombre).';
-  $('gLlamChips').innerHTML = list || '<span class="mini">— Nadie de esta bolsa.</span>';
+    ? T('info_hubo1') + mesTxt(MES) + T('info_hubo2') + llamPos.size + T('info_hubo3') + (DUR ? ' (' + T(DUR_KEY[DUR]) + ')' : '') + T('info_pornombre')
+      + (items.length ? T('info_ultimo') + dTxt(items[0].c[4]) + ' a ' + NAMES[items[0].f[1]] + ' (' + T('puesto_lbl') + items[0].p + ', ' + tipoContr(items[0]) + ').' : '')
+      + (siguiente != null ? T('info_siguiente') + queSit + T('info_nollamado') + siguiente
+        + (pfL ? T('perfil_par') + ncell(pfEtiqueta()) + ')' : '') + '.' : '')
+    : T('info_nohubo1') + mesTxt(MES) + T('info_nohubo2') + (DUR ? ' (' + T(DUR_KEY[DUR]) + ')' : '') + T('info_nohubo3');
+  $('gLlamChips').innerHTML = list || '<span class="mini">' + T('nadie_bolsa') + '</span>';
 }
 
 /* ---------- buscador por nombre ---------- */
@@ -768,8 +1027,8 @@ function grupoChips(gi, filasList){
   const g = GRUPOS[gi];
   return filasList.map(f =>
     '<button type="button" class="pill poslink" data-gi="' + gi + '" data-p="' + f[0] + '"'
-    + ' title="Ver esta bolsa y este puesto en el Resumen">'
-    + ncell(g.cat) + ' · ' + ncell(g.dpto) + (g.pi ? ' Pi' : '') + ' · puesto ' + f[0] + '</button>'
+    + ' title="' + T('ver_title') + '">'
+    + ncell(tCat(g.cat)) + ' · ' + ncell(g.dpto) + (g.pi ? ' Pi' : '') + ' · ' + T('puesto_lbl') + f[0] + '</button>'
   ).join(' ');
 }
 function renderSearch(){
@@ -782,7 +1041,7 @@ function renderSearch(){
     if (n.indexOf(q) !== -1){ hits.push(i); if (hits.length >= 40) break; }
   }
   hits.sort((a, b) => (NAMES[a].indexOf(q) === 0 ? 0 : 1) - (NAMES[b].indexOf(q) === 0 ? 0 : 1));
-  if (!hits.length){ box.innerHTML = '<div class="mini">Sin coincidencias.</div>'; return; }
+  if (!hits.length){ box.innerHTML = '<div class="mini">' + T('sin_coinc') + '</div>'; return; }
   box.innerHTML = hits.map(i => {
     const chips = [];
     GRUPOS.forEach((g, gi) => { const f = filasPorNi(gi).get(i); if (f) chips.push(grupoChips(gi, f)); });
@@ -796,47 +1055,49 @@ function renderSearch(){
 }
 $('fNombre').addEventListener('input', renderSearch);
 
+let ULTIMA_NI = null;
 function showPersona(ni){
+  ULTIMA_NI = ni;
   $('pTitle').textContent = NAMES[ni];
   $('personaPanel').classList.add('open');
-  $('pSub').textContent = 'Referencia: bolsa del ' + DATA.fBolsa + ' · contratos hasta el ' + DATA.corte;
+  $('pSub').textContent = T('p_sub') + DATA.fBolsa + T('contr_hasta') + DATA.corte;
   const rows = [];
   GRUPOS.forEach((g, gi) => {
     (filasPorNi(gi).get(ni) || []).forEach(f => {
       const llamada = llamadosDe(gi, MES, DUR).has(f[0]);
       const ult = ultimaLlamada(gi, f[0]);
-      rows.push('<div class="person-row" style="cursor:default"><b>' + ncell(g.cat) + ' · ' + ncell(g.dpto) + (g.pi ? ' Pi' : '') + '</b>'
+      rows.push('<div class="person-row" style="cursor:default"><b>' + ncell(tCat(g.cat)) + ' · ' + ncell(g.dpto) + (g.pi ? ' Pi' : '') + '</b>'
         + '<button type="button" class="pill poslink" data-gi="' + gi + '" data-p="' + f[0] + '"'
-        + ' title="Abrir esta bolsa en el Resumen con este puesto">puesto ' + f[0] + '</button>'
+        + ' title="' + T('abrir_title') + '">' + T('puesto_lbl') + f[0] + '</button>'
         + '<span class="chip ' + f[2] + '">' + ncell(DATA.bucketLbl[f[2]] || '') + '</span>'
         + '<span class="mini">' + ncell(g.situ[f[3]]) + '</span>'
         + (pfsDe(g, ni).length ? '<span class="mini">perfil: ' + ncell(pfsDe(g, ni).join(', ')) + '</span>' : '')
-        + (llamada ? '<span class="tag corto">⬤ llamada en ' + mesTxt(MES) + '</span>' : '')
-        + (!llamada && ult ? '<span class="tag largo">últ. llamada: ' + mesTxt(ult) + '</span>' : '')
+        + (llamada ? '<span class="tag corto">⬤ ' + T('llamada_en') + mesTxt(MES) + '</span>' : '')
+        + (!llamada && ult ? '<span class="tag largo">' + T('ult_llamada') + mesTxt(ult) + '</span>' : '')
         + '</div>');
     });
   });
-  $('pBolsa').innerHTML = rows.join('') || '<span class="mini">No consta en ninguna bolsa de ELCHE, ORIHUELA ni TORREVIEJA.</span>';
+  $('pBolsa').innerHTML = rows.join('') || '<span class="mini">' + T('no_consta') + '</span>';
   $('pBolsa').querySelectorAll('.poslink').forEach(el => el.addEventListener('click', () => abrirGrupoEnResumen(+el.dataset.gi, +el.dataset.p)));
   const cs = DATA.contratos.filter(c => c[0] === ni).sort((a, b) => b[4] - a[4]).slice(0, 60);
   $('pContratos').innerHTML = cs.map(c => {
     const corto = esCorto(c[4], c[5]);
     const clas = claseContrato(c);
-    const lbl = clas === 'V' ? 'vacante' : (corto === true ? 'corto' : (corto === false ? '' : 'indeterminado'));
+    const lbl = clas === 'V' ? T('tipo_vacante') : (corto === true ? T('tipo_corto') : (corto === false ? '' : T('tipo_indet')));
     const cls = clas === 'V' ? 'indent' : (corto === true ? 'corto' : (corto === false ? 'largo' : ''));
     const perf = (c[10] != null && DATA.perfiles[c[10]]) ? ' · ' + ncell(DATA.perfiles[c[10]]) : '';
     const dias = c[5] != null ? (c[5] - c[4] + 1) : null;
     return '<li><b>' + dTxt(c[4]) + '</b> <span class="mini">a</span> <b>' + dTxt(c[5]) + '</b>'
-      + (dias != null ? '<span class="mini"> · ' + dias + ' d\u00eda' + (dias === 1 ? '' : 's') + '</span>' : ' <span class="mini">· sin fin</span>')
+      + (dias != null ? '<span class="mini"> · ' + dias + ' ' + T('unidad_dia') + (dias === 1 ? '' : 's') + '</span>' : ' <span class="mini">· ' + T('sin_fin') + '</span>')
       + ' <span class="tag ' + cls + '">' + lbl + '</span>'
       + '<span class="mini">' + ncell(DATA.ccats[c[1]]) + ' · ' + ncell(DATA.dpts[c[2]]) + perf + '</span>'
       + (c[3] != null ? '<span class="mini">puesto ' + c[3] + '</span>' : '')
-      + '<span class="tag">' + (c[6] === 'O' ? 'ordinario' : 'prom. interna') + '</span>'
-      + '<span class="tag">' + ncell(DATA.tnom[c[7]] || c[7]) + '</span>'
-      + (c[8] === 'S' ? '<span class="tag corto">breve</span>' : '')
-      + '<span class="tag">' + ({ A: 'jornada ATC', N: 'jornada ordinaria', P: 'jornada parcial' }[c[9]] || c[9]) + '</span>'
+      + '<span class="tag">' + (c[6] === 'O' ? T('tag_ord') : T('tag_pi')) + '</span>'
+      + '<span class="tag">' + ncell(tTnom(c[7])) + '</span>'
+      + (c[8] === 'S' ? '<span class="tag corto">' + T('tag_breve') + '</span>' : '')
+      + '<span class="tag">' + ({ A: T('j_atc'), N: T('j_ord'), P: T('j_par') }[c[9]] || c[9]) + '</span>'
       + '</li>';
-  }).join('') || '<li class="mini">Ningún contrato en el período de datos.</li>';
+  }).join('') || '<li class="mini">' + T('ningun_contr') + '</li>';
   $('personaPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -849,15 +1110,15 @@ function filtrosConsulta(){
 function txtConsulta(){
   if (!LAST_EST) return '';
   const e = LAST_EST, f = filtrosConsulta();
-  return 'INTERSINDICAL SALUT Orihuela · BOLSA Sanidad GVA\n'
-    + 'Consulta del ' + fechaTxt(new Date().toISOString().slice(0, 10)) + '\n\n'
-    + 'Nombre: ' + e.nombre + '\n'
-    + 'Puesto: ' + e.puesto + ' · ' + e.cat + ' · ' + e.dpto + '\n'
-    + 'Situaciones: ' + f.situ + '\n'
-    + (f.perfil ? 'Perfil: ' + f.perfil + '\n' : '')
-    + 'Candidatos por delante: ' + e.delante + '\n\n'
-    + 'Bolsa de trabajo a ' + fechaTxt(DATA.fBolsa) + '\n'
-    + '_Resultado orientativo no oficial_ de *Intersindical Salut Orihuela*.';
+  return T('txt_header') + '\n'
+    + T('txt_consulta') + fechaTxt(new Date().toISOString().slice(0, 10)) + '\n\n'
+    + T('txt_nombre') + e.nombre + '\n'
+    + T('txt_puesto') + e.puesto + ' · ' + e.cat + ' · ' + e.dpto + '\n'
+    + T('txt_situaciones') + f.situ + '\n'
+    + (f.perfil ? T('txt_perfil') + f.perfil + '\n' : '')
+    + T('txt_delante') + e.delante + '\n\n'
+    + T('txt_bolsa_a') + fechaTxt(DATA.fBolsa) + '\n'
+    + T('txt_nooficial') + ' de *Intersindical Salut Orihuela*.';
 }
 function tarjetaConsulta(){
   const e = LAST_EST;
@@ -883,19 +1144,19 @@ function tarjetaConsulta(){
     ctx.fillText(val, 40, y + 38);
     y += 92;
   };
-  fila('Nombre', e.nombre);
-  fila('Categoría', e.cat);
-  fila('Departamento', e.dpto);
-  fila('Puesto', String(e.puesto));
+  fila(T('card_nombre'), e.nombre);
+  fila(T('card_categoria'), e.cat);
+  fila(T('card_departamento'), e.dpto);
+  fila(T('card_puesto'), String(e.puesto));
   ctx.fillStyle = '#FBEAE4'; ctx.fillRect(620, 108, 420, 420);
   const f = filtrosConsulta();
   ctx.fillStyle = '#8A2007';
   ctx.font = '600 22px Arial, sans-serif';
-  ctx.fillText('CANDIDATOS POR DELANTE', 650, 172);
+  ctx.fillText(T('card_delante'), 650, 172);
   ctx.font = 'bold 108px Arial, sans-serif';
   ctx.fillText(String(e.delante), 650, 310);
   ctx.font = '600 18px Arial, sans-serif';
-  ctx.fillText('SEGÚN LAS SITUACIONES MARCADAS', 650, 368);
+  ctx.fillText(T('card_segun'), 650, 368);
   const wrap = (s, maxw) => {
     const out = []; let line = '';
     for (const w of s.split(' ')){
@@ -912,17 +1173,18 @@ function tarjetaConsulta(){
   if (f.perfil && ly <= 470){
     ctx.font = '600 17px Arial, sans-serif';
     ctx.fillStyle = '#8A2007';
-    ctx.fillText('Perfil: ' + f.perfil, 650, ly + 2);
+    ctx.fillText(T('card_perfil') + f.perfil, 650, ly + 2);
   }
   ctx.fillStyle = '#F6F2EC'; ctx.fillRect(0, H - 48, W, 48);
   let fx = 36;
   ctx.fillStyle = '#5C544F'; ctx.font = '15px Arial, sans-serif';
-  const pie1 = 'Bolsa de trabajo a ' + fechaTxt(DATA.fBolsa) + ' · ';
+  const pie1 = T('txt_bolsa_a') + fechaTxt(DATA.fBolsa) + ' · ';
   ctx.fillText(pie1, fx, H - 18); fx += ctx.measureText(pie1).width;
   ctx.font = 'italic 15px Arial, sans-serif';
-  ctx.fillText('Resultado orientativo no oficial', fx, H - 18); fx += ctx.measureText('Resultado orientativo no oficial').width + 4;
+  const noOf = T('txt_nooficial_sin');
+  ctx.fillText(noOf, fx, H - 18); fx += ctx.measureText(noOf).width + 4;
   ctx.fillStyle = '#5C544F'; ctx.font = '15px Arial, sans-serif';
-  ctx.fillText(' de ', fx, H - 18); fx += ctx.measureText(' de ').width;
+  ctx.fillText(T('card_de'), fx, H - 18); fx += ctx.measureText(T('card_de')).width;
   ctx.font = 'bold 15px Arial, sans-serif';
   ctx.fillText('Intersindical Salut Orihuela.', fx, H - 18);
   return cv;
@@ -943,7 +1205,7 @@ function compartirConsulta(){
         try {
           const f = new File([b], 'consulta-bolsa-intersindical.png', { type: 'image/png' });
           if (navigator.canShare({ files: [f] })){
-            navigator.share({ files: [f], title: 'Consulta · Bolsa Sanidad GVA', text: texto }).catch(() => {});
+            navigator.share({ files: [f], title: T('share_title'), text: texto }).catch(() => {});
             return;
           }
         } catch (err) {}
@@ -962,15 +1224,18 @@ $('shareCopy').addEventListener('click', () => {
   const t = $('shareTxt');
   if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value).catch(() => {}); }
   else { t.select(); try { document.execCommand('copy'); } catch (err) {} }
-  $('shareCopy').textContent = '¡Copiado!';
-  setTimeout(() => { $('shareCopy').textContent = 'Copiar texto'; }, 1600);
+  $('shareCopy').textContent = T('copiado');
+  setTimeout(() => { $('shareCopy').textContent = T('copiar_texto'); }, 1600);
 });
 
 /* ---------- arranque ---------- */
-function initMes(){
+function opcionesMes(){
   $('fMes').innerHTML = MESES_LIST.slice().reverse().map(m =>
     '<option value="' + m + '"' + (m === MES ? ' selected' : '') + '>' + mesTxt(m) + '</option>'
   ).join('');
+}
+function initMes(){
+  opcionesMes();
   $('fMes').addEventListener('change', () => {
     MES = $('fMes').value;
     renderKpis(); renderTabla();
@@ -1007,6 +1272,7 @@ function contratosDe(ni, mes){
   return (C_BY_N.get(ni) || []).filter(r => toMonth(r[4]) === mes);
 }
 
+applyLanguage(LANG);
 const SESION_GUARDADA = leerSesion();
 if (SESION_GUARDADA) show(SESION_GUARDADA);
 
@@ -1014,7 +1280,7 @@ window.__PANEL__ = {
   renderGrupo, showPersona, renderEstim, renderLlamados, renderKpis, renderTabla,
   analisis, claseContrato, esCorto, delantePorSitu, ultimaLlamada, llamadosDe,
   DATA, setMes: m => { MES = m; }, setDur: d => { DUR = d; },
-  abrirGrupoEnResumen, contratosDe, fechaTxt,
+  abrirGrupoEnResumen, contratosDe, fechaTxt, setLang: applyLanguage, lang: () => LANG, tCat,
   txtConsulta, compartirConsulta, renderMayoresMenores, estado: () => LAST_EST,
   toggleBucket: b => { if (BSEL.has(b)) BSEL.delete(b); else BSEL.add(b); },
   buckets: BSEL

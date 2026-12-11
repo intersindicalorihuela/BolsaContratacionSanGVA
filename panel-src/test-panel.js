@@ -290,6 +290,29 @@ check(storage.getItem('intersindical_panel_auth') !== null, 'sesion guardada en 
 E('logoutBtn').listeners.click();
 check(storage.getItem('intersindical_panel_auth') === null, 'Cambiar de usuario borra la sesion recordada');
 
+// --- selector de idioma ES/VA: toda la app en valenciano ---
+P.setLang('va');
+check(E('tabBuscar').textContent === 'Pel nom' && E('tabResumen').textContent === 'Resum', 'pestañas en valenciano (Pel nom / Resum)');
+check(E('logoutBtn').textContent === "Canviar d'usuari" && E('loginError').textContent !== undefined, 'barra superior traducida');
+check(E('kpiSum').textContent.indexOf('Dades del mes · ') === 0, 'KPIs del mes en valenciano (' + E('kpiSum').textContent + ')');
+check(E('fCat').innerHTML.indexOf('TCAI') !== -1 && E('fCat').innerHTML.indexOf('Zelador/a') !== -1
+      && E('fCat').innerHTML.indexOf('Infermer/a') !== -1, 'categorías en valenciano en el filtro (TCAI, Zelador/a, Infermer/a)');
+check(P.tCat('TCAE') === 'TCAI' && P.tCat('Celador/a') === 'Zelador/a' && P.tCat('Enfermera/o') === 'Infermer/a', 'tCat: etiquetas de categoría en valenciano');
+E('fPuesto').value = String(vConsultado);
+P.renderEstim(gi);
+check(E('estOut').innerHTML.indexOf('per davant') !== -1, 'estimación en valenciano: per davant');
+P.renderGrupo(gi);
+check(E('gLlamTitle').textContent.indexOf('Cridats en ') === 0, 'llamados del mes en valenciano (' + E('gLlamTitle').textContent + ')');
+const tConsVa = P.txtConsulta();
+check(tConsVa.indexOf('INTERSINDICAL SALUT Orihuela · BORSA Sanitat GVA') === 0
+      && tConsVa.indexOf('Candidats per davant: ' + est.delante) !== -1
+      && tConsVa.indexOf('_Resultat orientatiu no oficial_') !== -1,
+      'consulta compartida en valenciano (sin tiempo estimado)');
+check(storage.getItem('intersindical_panel_lang') === 'va', 'idioma recordado en el dispositivo');
+P.setLang('es');
+check(E('tabBuscar').textContent === 'Por nombre' && E('kpiSum').textContent.indexOf('Datos del mes · ') === 0
+      && E('fCat').innerHTML.indexOf('TCAE') !== -1, 'vuelta al castellano (pestañas, KPIs y categorías)');
+
 // nueva visita con sesion recordada: entra directo sin pedir el codigo
 (function(){
   const els2 = {};

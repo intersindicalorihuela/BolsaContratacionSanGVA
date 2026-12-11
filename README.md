@@ -76,6 +76,12 @@ En vez de cargar los dos datasets enteros (~11 MB) el navegador recibe un único
   buscador), al pinchar sobre el **número de puesto** de una categoría y departamento
   se salta al Resumen con esa bolsa cargada y el puesto escrito en "Tu puesto en esta
   bolsa" (estimación lista).
+- **Castellano / valenciano**: botones **ES / VA** en la pantalla de acceso y en la
+  barra roja cambian **toda la app** de idioma (pestañas, filtros, tabla, detalle de
+  bolsa, llamados, estimación, fichas, tarjeta compartida y mensajes del acceso).
+  Las categorías usan su nombre oficial en valenciano (Infermer/a, TCAI, Zelador/a,
+  Tècnic/a…), y también los meses, las fechas y los tipos de contrato (curt, vacant…).
+  El idioma elegido se recuerda en el dispositivo (`intersindical_panel_lang`).
 - **Cabecera con la imagen del sindicato**: barra roja con la sesión y los filtros, y
   logo, título y recuadro "Datos actualizados a: ..." con los PNG del repositorio. Al
   compartir el enlace (p. ej. WhatsApp) la previsualización muestra el logo
