@@ -174,8 +174,9 @@ check(Array.isArray(gEnf.pfLista) && gEnf.pfLista.length === 5 && gEnf.pfLista.e
 check(Array.isArray(gEnf.pf) && gEnf.pf.length > 0
   && gEnf.pf.every(par => par.length === 2 && par[1].length > 0 && par[1].every(i => i >= 0 && i < gEnf.pfLista.length)),
   'pf: personas de bolsa con perfil (' + gEnf.pf.length + ')');
-check(DATA.grupos.filter(g => !('pf' in g)).length === DATA.grupos.length - 3,
-  'solo los 3 grupos de ENFERMERA/O traen perfiles');
+const conPf = DATA.grupos.filter(g => 'pf' in g);
+check(conPf.length > 0 && conPf.every(g => /enfermer/i.test(g.cat)),
+  'solo los grupos de ENFERMERA/O traen perfiles (' + conPf.length + ' de ' + DATA.grupos.length + ' grupos)');
 P.renderGrupo(giEnf);
 const optsPf = (E('pfSel').innerHTML.match(/<option/g) || []).length;
 check(E('kPf').style.display === '' && optsPf === 7, 'select de perfil visible con 7 opciones (' + optsPf + ')');
